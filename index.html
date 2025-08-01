@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish Just For You</title>
+    <!-- Use a romantic font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the website */
+        body {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Gradient background for a romantic feel */
+        .bg-special {
+            background-color: #F8F4E3; /* Light cream base */
+            background-image: linear-gradient(to top, #FEF2F4, #FEECEB);
+            animation: gradient-shift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Apply a subtle glow on the heart image */
+        .heart-image {
+            width: 200px;
+            justify-self: center;
+            box-shadow: 0 0 1000px rgba(255, 105, 180, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Container for each page, initially hidden */
+        .page {
+            display: none;
+        }
+
+        /* Active page is visible */
+        .page.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-special min-h-screen flex items-center justify-center p-4 text-pink-800">
+
+    <!-- Main container for all pages -->
+    <main id="main-content" class="w-full max-w-2xl bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg rounded-3xl shadow-2xl p-8 md:p-12 text-center transform transition-all duration-500 ease-in-out scale-100">
+
+        <!-- Page 1: Welcome -->
+        <section id="page-1" class="page active flex-col items-center justify-center space-y-8">
+            <h1 class="text-6xl font-bold mb-4 animate-bounce-in">Hello, Meri Jaan!</h1>
+            <p class="text-2xl md:text-3xl">A little something just for you, from me.</p>
+            <div class="relative w-full max-w-sm mx-auto">
+                <div class="bg-white bg-opacity-100 p-4 rounded-full heart-image">
+                    <img src="heart-frame.png" alt="A special moment" class="w-full h-auto rounded-full object-cover">
+                </div>
+            </div>
+            <button onclick="showPage('page-2')" class="mt-8 px-8 py-4 text-xl md:text-2xl font-bold bg-pink-400 text-white rounded-full shadow-lg hover:bg-pink-500 transition duration-300 transform hover:scale-105 active:scale-95">
+                Discover Your Surprise
+            </button>
+        </section>
+
+        <!-- Page 2: Photo Gallery -->
+        <section id="page-2" class="page flex-col items-center justify-center space-y-8">
+            <h2 class="text-5xl font-bold">Our Beautiful Memories</h2>
+            <p class="text-xl md:text-2xl">A few moments that mean the world to me.</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full">
+                <img src="background.png" alt="Memory 1" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300">
+                <img src="img1.png" alt="Memory 2" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300">
+                <img src="img2.png" alt="Memory 3" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300">
+                <img src="img3.png" alt="Memory 4" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300">
+                <!-- <img src="https://placehold.co/300x300/8B504D/fff?text=Photo+5" alt="Memory 5" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300"> -->
+                <!-- <img src="https://placehold.co/300x300/773A3A/fff?text=Photo+6" alt="Memory 6" class="w-full h-auto rounded-2xl shadow-md transition transform hover:scale-110 duration-300"> -->
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="showPage('page-1')" class="px-6 py-3 text-lg font-bold bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition duration-300">Back</button>
+                <button onclick="showPage('page-3')" class="px-6 py-3 text-lg font-bold bg-pink-400 text-white rounded-full shadow-lg hover:bg-pink-500 transition duration-300 transform hover:scale-105 active:scale-95">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 3: A Letter -->
+        <section id="page-3" class="page flex-col items-center justify-center space-y-8">
+            <h2 class="text-5xl font-bold">A Little Note</h2>
+            <div class="w-full h-96 overflow-y-auto bg-white bg-opacity-70 p-6 rounded-2xl shadow-lg border-2 border-pink-200">
+                <p class="text-left text-lg md:text-xl leading-relaxed">
+                    My Love,
+                    <br><br>
+                    I wanted to take a moment to tell you how incredibly special you are to me. Since the day our paths crossed, my life has been filled with so much more light, laughter, and love. Every single moment with you is a treasure I hold close to my heart.
+                    <br><br>
+                    I love the way you laugh at my silly jokes, the way your eyes light up when you're passionate about something, and the comfort I find just being in your presence. You have a way of making even the simplest moments feel extraordinary.
+                    <br><br>
+                    Thank you for being my rock, my biggest cheerleader, and my most beautiful wife. Thank you for every smile, every hug(imagination), and every memory we've created together. I am so grateful to have you in my life.
+                    <br><br>
+                    Here's to a future filled with even more love, adventures, and beautiful memories.
+                    <br><br>
+                    With all my love,
+                    <br>
+                    Your Dreamer.
+                </p>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="showPage('page-2')" class="px-6 py-3 text-lg font-bold bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition duration-300">Back</button>
+                <button onclick="showPage('page-4')" class="px-6 py-3 text-lg font-bold bg-pink-400 text-white rounded-full shadow-lg hover:bg-pink-500 transition duration-300 transform hover:scale-105 active:scale-95">Next</button>
+            </div>
+        </section>
+
+        <!-- Page 4: Final Wishes -->
+        <section id="page-4" class="page flex-col items-center justify-center space-y-8">
+            <h2 class="text-5xl font-bold">Here's to Our Future</h2>
+            <p class="text-xl md:text-2xl">Wishing you endless happiness and love today and always.</p>
+            <div class="mt-8">
+                <p class="text-3xl md:text-4xl font-bold text-pink-600 animate-pulse">Love you so much Cutie!</p>
+            </div>
+            <button onclick="celebrate()" class="mt-8 px-8 py-4 text-xl md:text-2xl font-bold bg-purple-500 text-white rounded-full shadow-lg hover:bg-purple-600 transition duration-300 transform hover:scale-105 active:scale-95">
+                Let's Celebrate!
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.js"></script>
+
+    <script>
+        // JavaScript for page navigation and confetti effect
+
+        // Function to show a specific page and hide all others
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const mainContainer = document.getElementById('main-content');
+            
+            // Start a scale down animation before switching
+            mainContainer.classList.remove('scale-100');
+            mainContainer.classList.add('scale-95');
+
+            setTimeout(() => {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(pageId).classList.add('active');
+                
+                // Scale back up after switching pages
+                mainContainer.classList.remove('scale-95');
+                mainContainer.classList.add('scale-100');
+            }, 300); // Wait for the transition to finish
+        }
+
+        // Function to trigger the confetti effect
+        function celebrate() {
+            // Confetti effect from the center of the screen
+            confetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
